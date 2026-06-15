@@ -1,0 +1,497 @@
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#F0EEE9;display:flex;justify-content:center;align-items:flex-start;padding:24px 0 40px;font-family:'Inter',sans-serif;min-height:100vh;}
+.phone{width:393px;height:852px;background:#2A2A2A;border-radius:54px;padding:3px;flex-shrink:0;}
+.phone-inner{border-radius:52px;overflow:hidden;background:#fff;position:relative;width:100%;height:100%;}
+.di{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:30;}
+.phone-screen{height:100%;overflow:hidden;position:relative;}
+.phone-body{height:100%;overflow-y:auto;scrollbar-width:none;background:#fff;}
+.phone-body::-webkit-scrollbar{display:none;}
+.screen{display:none;}.screen.active{display:block;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:56px 24px 14px;background:#fff;border-bottom:1px solid rgba(0,0,0,0.08);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;color:#1A1A1A;}
+.pick-hero{padding:24px 24px 14px;}
+.pick-eye{font-size:11px;color:#C0580A;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.pick-eye::before{content:'';display:inline-block;width:16px;height:1px;background:#C0580A;}
+.pick-h{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;line-height:1.2;color:#1A1A1A;margin-bottom:6px;}
+.pick-h em{font-style:italic;color:#C0580A;}
+.pick-sub{font-size:13px;color:#666;line-height:1.6;}
+.cards-body{padding:16px 24px 40px;display:flex;flex-direction:column;gap:14px;}
+.hood-card{border-radius:20px;overflow:hidden;border:1px solid rgba(0,0,0,0.1);cursor:pointer;background:#fff;transition:border-color 0.15s,transform 0.1s;}
+.hood-card:active{transform:scale(0.98);}
+.hood-card.selected{border:2px solid #C0580A;}
+.card-illo{width:100%;height:130px;display:block;}
+.card-body{padding:13px 16px 16px;}
+.card-top-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;}
+.card-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:400;color:#1A1A1A;line-height:1.2;}
+.card-vibe{font-size:11px;color:#C0580A;background:#FEF3EB;border:1px solid #F0997B;padding:3px 9px;border-radius:20px;white-space:nowrap;margin-top:2px;}
+.card-desc{font-size:12px;color:#666;line-height:1.55;margin-bottom:10px;}
+.card-stats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.stat{display:flex;align-items:center;gap:4px;font-size:11px;color:#666;background:#F5F5F2;border-radius:20px;padding:4px 9px;}
+.stat i{font-size:12px;color:#999;}
+.card-cta{width:100%;padding:10px;background:#1A1A1A;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.hood-card.selected .card-cta{background:#C0580A;}
+.home-bar{height:34px;display:flex;align-items:center;justify-content:center;background:#fff;}
+.home-pill{width:134px;height:5px;background:#1A1A1A;border-radius:3px;opacity:0.2;}
+.drawer-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:40;align-items:flex-end;}
+.drawer-overlay.open{display:flex;}
+.drawer{background:#fff;border-radius:24px 24px 0 0;width:100%;max-height:90%;overflow-y:auto;scrollbar-width:none;}
+.drawer::-webkit-scrollbar{display:none;}
+.drawer-handle{display:flex;justify-content:center;padding:10px 0 2px;}
+.drawer-handle-pill{width:40px;height:4px;background:#DDD;border-radius:2px;}
+.drawer-content{padding:6px 24px 32px;}
+.drawer-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;color:#1A1A1A;line-height:1.2;margin-bottom:4px;}
+.drawer-vibe{font-size:11px;color:#C0580A;background:#FEF3EB;border:1px solid #F0997B;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:12px;}
+.drawer-desc{font-size:13px;color:#555;line-height:1.65;margin-bottom:14px;}
+.drawer-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.drawer-stat{display:flex;align-items:center;gap:5px;font-size:12px;color:#555;background:#F5F5F2;border-radius:20px;padding:6px 12px;}
+.drawer-stat i{font-size:14px;color:#999;}
+.drawer-sec{font-size:11px;color:#999;letter-spacing:0.05em;text-transform:uppercase;font-weight:500;margin:16px 0 8px;display:flex;align-items:center;gap:8px;}
+.drawer-sec::after{content:'';flex:1;height:1px;background:rgba(0,0,0,0.08);}
+.detail-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.07);}
+.detail-row:last-child{border-bottom:none;}
+.detail-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.detail-title{font-size:13px;font-weight:500;color:#1A1A1A;margin-bottom:2px;}
+.detail-sub{font-size:12px;color:#666;line-height:1.5;}
+.drawer-cta{margin-top:20px;width:100%;padding:14px;background:#C0580A;color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:500;font-family:'Playfair Display',serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+.drawer-cta.go{background:#1A1A1A;}
+.guide-nav{display:flex;align-items:center;justify-content:space-between;padding:56px 24px 14px;background:#fff;border-bottom:1px solid rgba(0,0,0,0.08);}
+.hood-pill-btn{display:flex;align-items:center;gap:7px;background:#F5F5F2;border:1px solid rgba(0,0,0,0.15);border-radius:100px;padding:6px 12px 6px 8px;cursor:pointer;}
+.hood-pill-ico{width:22px;height:22px;border-radius:50%;background:#C0580A;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex-shrink:0;}
+.hood-pill-name{font-size:13px;font-weight:500;color:#1A1A1A;}
+.guide-header{padding:20px 24px 18px;border-bottom:1px solid rgba(0,0,0,0.08);}
+.guide-header-eye{font-size:10px;color:#C0580A;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.guide-header-eye::before{content:'';display:inline-block;width:14px;height:1px;background:#C0580A;}
+.guide-header-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:#1A1A1A;line-height:1.2;margin-bottom:4px;}
+.guide-header-name em{font-style:italic;color:#C0580A;}
+.guide-header-sub{font-size:12px;color:#888;line-height:1.5;}
+.tabs-wrap{padding:12px 24px 0;background:#fff;border-bottom:1px solid rgba(0,0,0,0.08);}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:8px 14px 10px;font-size:13px;font-weight:500;color:#888;white-space:nowrap;cursor:pointer;background:#F5F5F2;border:1px solid rgba(0,0,0,0.1);border-radius:100px;font-family:'Inter',sans-serif;transition:all 0.15s;margin-bottom:12px;display:flex;align-items:center;gap:5px;}
+.tab i{font-size:14px;}
+.tab.active{background:#1A1A1A;border-color:#1A1A1A;color:#fff;}
+.tab-content{display:none;padding:16px 24px 0;background:#fff;}
+.tab-content.active{display:block;}
+.feat{background:#F7F5F0;border-radius:12px;padding:16px 18px;margin-bottom:10px;border:1px solid rgba(0,0,0,0.08);}
+.feat-label{font-size:10px;color:#C0580A;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;margin-bottom:5px;}
+.feat-title{font-size:16px;font-weight:500;color:#1A1A1A;line-height:1.3;margin-bottom:4px;}
+.feat-sub{font-size:12px;color:#666;line-height:1.6;}
+.sec-lbl{font-size:11px;color:#999;letter-spacing:0.05em;text-transform:uppercase;font-weight:500;margin:18px 0 8px;display:flex;align-items:center;gap:8px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:rgba(0,0,0,0.08);}
+.rcard{background:#fff;border:1px solid rgba(0,0,0,0.09);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color 0.2s;}
+.rcard.open{border-color:rgba(0,0,0,0.18);}
+.rcard-header{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;}
+.rc-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.rc-info{flex:1;min-width:0;}
+.rc-title{font-size:14px;font-weight:500;color:#1A1A1A;line-height:1.3;margin-bottom:2px;}
+.rc-sub{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rc-chevron{font-size:16px;color:#BBB;transition:transform 0.25s;flex-shrink:0;}
+.rcard.open .rc-chevron{transform:rotate(180deg);}
+.rcard-body{max-height:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1);}
+.rcard.open .rcard-body{max-height:420px;}
+.rcard-img{width:100%;height:160px;object-fit:cover;display:block;border-top:1px solid rgba(0,0,0,0.06);}
+.rcard-img-placeholder{width:100%;height:160px;background:#F5F3EE;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(0,0,0,0.06);}
+.rcard-details{padding:12px 14px 16px;border-top:1px solid rgba(0,0,0,0.06);}
+.rcard-detail-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:12px;color:#555;line-height:1.5;}
+.rcard-detail-row:last-child{margin-bottom:0;}
+.rcard-detail-row i{font-size:13px;color:#AAA;margin-top:1px;flex-shrink:0;}
+.rcard-tag{display:inline-flex;font-size:10px;padding:2px 8px;border-radius:20px;background:#F5F5F2;color:#666;border:1px solid rgba(0,0,0,0.1);margin-top:8px;margin-right:4px;}
+.edit-item{background:#fff;border:1px solid rgba(0,0,0,0.09);border-radius:14px;margin-bottom:8px;display:flex;align-items:center;gap:10px;padding:12px 14px;}
+.edit-item.dragging{opacity:0.4;}
+.edit-item.drag-over{border-color:#C0580A;background:#FEF3EB;}
+.drag-handle{cursor:grab;color:#CCC;font-size:18px;flex-shrink:0;touch-action:none;}
+.edit-item-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.edit-item-info{flex:1;min-width:0;}
+.edit-item-name{font-size:13px;font-weight:500;color:#1A1A1A;margin-bottom:1px;}
+.edit-item-sub{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.edit-remove-btn{width:28px;height:28px;border-radius:7px;background:#FAECE7;border:none;color:#993C1D;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.add-listing-btn{width:100%;padding:11px;background:#fff;border:1.5px dashed rgba(0,0,0,0.18);border-radius:12px;font-size:13px;color:#888;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:4px;}
+.add-listing-btn i{font-size:15px;}
+.edit-bar{margin:20px 0 0;padding:0 0 100px;}
+.edit-mode-btn{width:100%;padding:11px;background:#F5F5F2;border:1px solid rgba(0,0,0,0.12);border-radius:12px;font-size:13px;font-weight:500;color:#444;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;}
+.edit-mode-btn.active{background:#1A1A1A;color:#fff;border-color:#1A1A1A;}
+.edit-mode-btn i{font-size:15px;}
+.pool-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:50;align-items:flex-end;}
+.pool-overlay.open{display:flex;}
+.pool-sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;max-height:82%;display:flex;flex-direction:column;}
+.pool-sheet-handle{display:flex;justify-content:center;padding:10px 0 0;flex-shrink:0;}
+.pool-sheet-pill{width:40px;height:4px;background:#DDD;border-radius:2px;}
+.pool-sheet-head{padding:12px 20px 10px;flex-shrink:0;}
+.pool-sheet-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:#1A1A1A;margin-bottom:10px;}
+.pool-search{width:100%;padding:9px 12px 9px 34px;border:1px solid rgba(0,0,0,0.14);border-radius:10px;font-size:13px;font-family:'Inter',sans-serif;color:#1A1A1A;background:#F8F7F4;outline:none;}
+.pool-search:focus{border-color:#C0580A;background:#fff;}
+.pool-search-wrap{position:relative;}
+.pool-search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:15px;color:#AAA;pointer-events:none;}
+.pool-body{overflow-y:auto;padding:8px 20px 24px;flex:1;scrollbar-width:none;}
+.pool-body::-webkit-scrollbar{display:none;}
+.pool-sec-lbl{font-size:10px;color:#AAA;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;margin:12px 0 6px;display:flex;align-items:center;gap:8px;}
+.pool-sec-lbl::after{content:'';flex:1;height:1px;background:rgba(0,0,0,0.07);}
+.pool-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background 0.12s;}
+.pool-item:hover{background:#F7F5F0;}
+.pool-item.selected{background:#FEF3EB;}
+.pool-item-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.pool-item-info{flex:1;min-width:0;}
+.pool-item-name{font-size:13px;font-weight:500;color:#1A1A1A;margin-bottom:1px;}
+.pool-item-sub{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pool-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;}
+.pool-item.selected .pool-check{background:#C0580A;border-color:#C0580A;color:#fff;}
+.pool-item.already-added{opacity:0.38;cursor:default;pointer-events:none;}
+.pool-item.already-added .pool-check{background:#E0E0DC;border-color:#E0E0DC;}
+.pool-footer{padding:12px 20px 20px;border-top:1px solid rgba(0,0,0,0.07);flex-shrink:0;}
+.pool-add-btn{width:100%;padding:13px;background:#C0580A;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:500;font-family:'Playfair Display',serif;cursor:pointer;}
+.pool-add-btn:disabled{opacity:0.4;cursor:default;}
+.pool-cancel-btn{width:100%;padding:10px;background:transparent;color:#888;border:none;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;margin-top:4px;}
+.pool-empty{text-align:center;padding:32px 0;font-size:13px;color:#AAA;}
+</style>
+
+<div class="phone">
+<div class="phone-inner">
+  <div class="di"></div>
+  <div class="phone-screen">
+  <div class="phone-body" id="phone-body">
+
+    <div id="s-pick" class="screen active">
+      <nav class="nav">
+        <span class="nav-logo">Houston Chronicle</span>
+        <span style="font-size:11px;color:#999;text-transform:uppercase;letter-spacing:0.05em;">Neighborhoods</span>
+      </nav>
+      <div class="pick-hero">
+        <div class="pick-eye">Get started</div>
+        <h1 class="pick-h">Find your<br><em>Houston</em><br>neighborhood</h1>
+        <p class="pick-sub">Tap a card to explore the area and set it as your home base.</p>
+      </div>
+      <div class="cards-body">
+        <div class="hood-card" id="card-heights" onclick="openDrawer('heights')">
+          <svg class="card-illo" viewBox="0 0 345 130" xmlns="http://www.w3.org/2000/svg"><rect width="345" height="130" fill="#F0EBE0"/><rect x="0" y="75" width="345" height="55" fill="#E8DFD0"/><rect x="10" y="50" width="28" height="80" fill="#C4A882"/><rect x="90" y="36" width="40" height="94" fill="#BFA07A"/><rect x="94" y="26" width="32" height="15" fill="#A8895E"/><rect x="180" y="40" width="44" height="90" fill="#BFA07A"/><rect x="234" y="53" width="28" height="77" fill="#C9A87A"/><rect x="314" y="57" width="31" height="73" fill="#C4A882"/><ellipse cx="60" cy="53" rx="14" ry="17" fill="#6B9E6B" opacity="0.85"/><ellipse cx="160" cy="45" rx="12" ry="15" fill="#5A8F5A" opacity="0.8"/></svg>
+          <div class="card-body">
+            <div class="card-top-row"><div><div class="card-name">The Heights</div></div><span class="card-vibe">Artsy &amp; walkable</span></div>
+            <p class="card-desc">Victorian bungalows, tree-lined streets, one of Houston's best independent dining scenes.</p>
+            <div class="card-stats"><span class="stat"><i class="ti ti-walk"></i>Walkable</span><span class="stat"><i class="ti ti-tools-kitchen-2"></i>Great food</span><span class="stat"><i class="ti ti-home"></i>Historic homes</span></div>
+            <button class="card-cta" onclick="handleCardCta('heights',event)"><i class="ti ti-map-pin" style="font-size:13px"></i><span id="cta-lbl-heights">Set as my area</span></button>
+          </div>
+        </div>
+        <div class="hood-card" id="card-montrose" onclick="openDrawer('montrose')">
+          <svg class="card-illo" viewBox="0 0 345 130" xmlns="http://www.w3.org/2000/svg"><rect width="345" height="130" fill="#EDE8F5"/><rect x="0" y="70" width="345" height="60" fill="#E4DDF0"/><rect x="5" y="30" width="50" height="100" fill="#9E86C4"/><rect x="110" y="24" width="60" height="106" fill="#9E86C4"/><rect x="178" y="40" width="44" height="90" fill="#B89ED4"/><rect x="230" y="28" width="52" height="102" fill="#9E86C4"/><circle cx="88" cy="42" r="11" fill="#C084D4" opacity="0.7"/></svg>
+          <div class="card-body">
+            <div class="card-top-row"><div><div class="card-name">Montrose</div></div><span class="card-vibe">Eclectic &amp; vibrant</span></div>
+            <p class="card-desc">Gallery Row, James Beard restaurants, and a nightlife scene that defines Houston's cultural identity.</p>
+            <div class="card-stats"><span class="stat"><i class="ti ti-palette"></i>Arts scene</span><span class="stat"><i class="ti ti-glass-full"></i>Best nightlife</span><span class="stat"><i class="ti ti-star"></i>Top dining</span></div>
+            <button class="card-cta" onclick="handleCardCta('montrose',event)"><i class="ti ti-map-pin" style="font-size:13px"></i><span id="cta-lbl-montrose">Set as my area</span></button>
+          </div>
+        </div>
+        <div class="hood-card" id="card-midtown" onclick="openDrawer('midtown')">
+          <svg class="card-illo" viewBox="0 0 345 130" xmlns="http://www.w3.org/2000/svg"><rect width="345" height="130" fill="#E8F0F8"/><rect x="0" y="55" width="345" height="75" fill="#D8E8F4"/><rect x="0" y="8" width="30" height="122" fill="#5B8DB8"/><rect x="86" y="4" width="50" height="126" fill="#4A7BA8"/><rect x="188" y="6" width="44" height="124" fill="#4A7BA8"/><rect x="240" y="18" width="38" height="112" fill="#6898C0"/><rect x="286" y="10" width="59" height="120" fill="#5B8DB8"/></svg>
+          <div class="card-body">
+            <div class="card-top-row"><div><div class="card-name">Midtown</div></div><span class="card-vibe">Urban &amp; connected</span></div>
+            <p class="card-desc">Dense, walkable, right next to downtown. Rooftop bars and light rail for young professionals.</p>
+            <div class="card-stats"><span class="stat"><i class="ti ti-building-skyscraper"></i>High-rise</span><span class="stat"><i class="ti ti-bus"></i>Light rail</span><span class="stat"><i class="ti ti-glass-full"></i>Rooftop bars</span></div>
+            <button class="card-cta" onclick="handleCardCta('midtown',event)"><i class="ti ti-map-pin" style="font-size:13px"></i><span id="cta-lbl-midtown">Set as my area</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="home-bar"><div class="home-pill"></div></div>
+    </div>
+
+    <div id="s-guide" class="screen">
+      <nav class="guide-nav">
+        <span class="nav-logo">Houston Chronicle</span>
+        <button class="hood-pill-btn" onclick="goBack()">
+          <div class="hood-pill-ico"><i class="ti ti-map-pin" style="font-size:11px"></i></div>
+          <span class="hood-pill-name" id="hood-short">Heights</span>
+          <i class="ti ti-chevron-down" style="font-size:12px;color:#999"></i>
+        </button>
+      </nav>
+      <div class="guide-header">
+        <div class="guide-header-eye">Local guide</div>
+        <div class="guide-header-name"><em id="guide-hood-name">The Heights</em></div>
+        <div class="guide-header-sub" id="guide-hood-sub">Inner Loop · walkable · artsy</div>
+      </div>
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" onclick="switchTab('food',this)"><i class="ti ti-tools-kitchen-2"></i>Food</button>
+          <button class="tab" role="tab" onclick="switchTab('explore',this)"><i class="ti ti-map-2"></i>Explore</button>
+          <button class="tab" role="tab" onclick="switchTab('schools',this)"><i class="ti ti-school"></i>Schools</button>
+          <button class="tab" role="tab" onclick="switchTab('health',this)"><i class="ti ti-stethoscope"></i>Health</button>
+          <button class="tab" role="tab" onclick="switchTab('events',this)"><i class="ti ti-calendar-event"></i>Events</button>
+        </div>
+      </div>
+      <div id="t-food" class="tab-content active">
+        <div class="feat"><div class="feat-label">Neighborhood staple</div><div class="feat-title">Coltivare on Yale St</div><div class="feat-sub">Wood-fired Italian with a kitchen garden. No reservations — go early on weeknights.</div></div>
+        <div class="sec-lbl">Restaurants</div>
+        <div id="food-list"></div>
+        <div class="sec-lbl">Coffee</div>
+        <div id="coffee-list"></div>
+        <div class="edit-bar"><button class="edit-mode-btn" id="food-edit-btn" onclick="toggleEditMode('food')"><i class="ti ti-edit"></i>Edit listings</button></div>
+      </div>
+      <div id="t-explore" class="tab-content">
+        <div class="feat"><div class="feat-label">Go here first</div><div class="feat-title">White Oak Bayou Trail</div><div class="feat-sub">The Heights' backyard. Walk, run, or bike. Best before the heat sets in.</div></div>
+        <div class="sec-lbl">Arts &amp; culture</div>
+        <div id="explore-list"></div>
+        <div class="edit-bar"><button class="edit-mode-btn" id="explore-edit-btn" onclick="toggleEditMode('explore')"><i class="ti ti-edit"></i>Edit listings</button></div>
+      </div>
+      <div id="t-schools" class="tab-content">
+        <div class="feat"><div class="feat-label">HISD zoned</div><div class="feat-title">Top-rated elementaries right here</div><div class="feat-sub">Zoning is street-specific — confirm at houstonisd.org.</div></div>
+        <div class="sec-lbl">Schools</div>
+        <div id="schools-list"></div>
+        <div class="edit-bar"><button class="edit-mode-btn" id="schools-edit-btn" onclick="toggleEditMode('schools')"><i class="ti ti-edit"></i>Edit listings</button></div>
+      </div>
+      <div id="t-health" class="tab-content">
+        <div class="feat"><div class="feat-label">Do this first</div><div class="feat-title">Book primary care for your household</div><div class="feat-sub">New patient slots book 3–6 weeks out.</div></div>
+        <div class="sec-lbl">Providers</div>
+        <div id="health-list"></div>
+        <div class="edit-bar"><button class="edit-mode-btn" id="health-edit-btn" onclick="toggleEditMode('health')"><i class="ti ti-edit"></i>Edit listings</button></div>
+      </div>
+      <div id="t-events" class="tab-content">
+        <div class="feat"><div class="feat-label">Every Saturday</div><div class="feat-title">Heights Mercantile Farmers Market</div><div class="feat-sub">Local produce, hot breakfast stalls. A weekly neighbourhood ritual.</div></div>
+        <div class="sec-lbl">Coming up</div>
+        <div id="events-list"></div>
+        <div class="edit-bar"><button class="edit-mode-btn" id="events-edit-btn" onclick="toggleEditMode('events')"><i class="ti ti-edit"></i>Edit listings</button></div>
+      </div>
+      <div class="home-bar"><div class="home-pill"></div></div>
+    </div>
+
+  </div>
+
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-handle"><div class="drawer-handle-pill"></div></div>
+      <svg id="drawer-illo" style="width:100%;height:170px;display:block;" viewBox="0 0 345 170" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="drawer-content">
+        <div class="drawer-name" id="drawer-name"></div>
+        <div class="drawer-vibe" id="drawer-vibe"></div>
+        <p class="drawer-desc" id="drawer-desc"></p>
+        <div class="drawer-stats" id="drawer-stats"></div>
+        <div id="drawer-sections"></div>
+        <button class="drawer-cta" id="drawer-cta"><i class="ti ti-map-pin" style="font-size:16px"></i><span id="drawer-cta-label">Set as my area</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pool-overlay" id="pool-overlay" onclick="closePool()">
+    <div class="pool-sheet" onclick="event.stopPropagation()">
+      <div class="pool-sheet-handle"><div class="pool-sheet-pill"></div></div>
+      <div class="pool-sheet-head">
+        <div class="pool-sheet-title">Add from pool</div>
+        <div class="pool-search-wrap">
+          <i class="ti ti-search pool-search-ico" aria-hidden="true"></i>
+          <input class="pool-search" id="pool-search" type="text" placeholder="Search listings…" oninput="renderPool()">
+        </div>
+      </div>
+      <div class="pool-body" id="pool-body"></div>
+      <div class="pool-footer">
+        <button class="pool-add-btn" id="pool-add-btn" onclick="confirmPoolAdd()" disabled>Add selected</button>
+        <button class="pool-cancel-btn" onclick="closePool()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+var sel=null,curDrawer=null,dragSrc=null;
+var activePoolTab=null,activePoolSection=null,poolSelected={};
+var editModes={food:false,explore:false,schools:false,health:false,events:false};
+
+var tabData={
+  food:[
+    {id:'coltivare',name:'Coltivare',sub:'Wood-fired Italian · Yale St',bg:'#FAEEDA',cl:'#633806',ico:'ti-star',img:'https://s3-media0.fl.yelpcdn.com/bphoto/5RkJegW-4r4mDNQNlJwnCg/o.jpg',addr:'3320 White Oak Dr',hours:'Tue–Sun 5–10 pm',desc:'Garden patio, wood-fired pizzas and pastas. Put your name in, grab a drink next door.',tags:['Italian','$$','Walk-in only'],section:'food'},
+    {id:'onefifth',name:'One Fifth',sub:'Fine dining · Montrose',bg:'#FAEEDA',cl:'#633806',ico:'ti-star',img:'https://houstonia.com/wp-content/uploads/2017/03/ONE5_interior_wideangle_FINAL.jpg',addr:'1658 Westheimer Rd',hours:'Tue–Sat 5–10 pm',desc:'Chris Shepherd\'s concept rotates annually. Consistently one of Houston\'s best tables.',tags:['Modern American','$$$','Book ahead'],section:'food'},
+    {id:'hugos',name:'Hugo\'s on Westheimer',sub:'Upscale Mexican · Montrose',bg:'#FAEEDA',cl:'#633806',ico:'ti-tools-kitchen-2',img:'https://cdn.vox-cdn.com/thumbor/JZwfBRG2RhI9D1r5J2j5T_CQE3E=/0x0:4608x3072/1200x800/filters:focal(1937x1137:2671x1871)/cdn.vox-cdn.com/uploads/chorus_image/image/57193903/IMG_3553.0.jpg',addr:'1600 Westheimer Rd',hours:'Mon–Fri 11am–10pm · Sat–Sun 10am–10pm',desc:'Sunday brunch with mariachi is a Houston rite of passage.',tags:['Mexican','$$$','Brunch'],section:'food'},
+    {id:'southside',name:'Southside Espresso',sub:'Specialty coffee · 11th St',bg:'#F1EFE8',cl:'#444441',ico:'ti-coffee',img:'https://purecoffeeblog.com/wp-content/uploads/2012/01/DSC01048.jpg',addr:'1001 W 11th St',hours:'Mon–Fri 7am–5pm · Sat–Sun 8am–5pm',desc:'Single-origin espresso, no-fuss vibe, tiny patio.',tags:['Coffee','$','Patio'],section:'coffee'},
+    {id:'antidote',name:'Antidote Coffee',sub:'Eclectic café · Westheimer',bg:'#F1EFE8',cl:'#444441',ico:'ti-coffee',img:'https://s3-media0.fl.yelpcdn.com/bphoto/DmxJFVYRTWqfLkz8XtP1uw/o.jpg',addr:'729 Westheimer Rd',hours:'Daily 7am–midnight',desc:'Loud, cluttered, beloved. Open later than anywhere else nearby.',tags:['Coffee','$','Late night'],section:'coffee'}
+  ],
+  explore:[
+    {id:'menil',name:'Menil Collection',sub:'Modern art · free',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-building-arch',img:'',addr:'1533 Sul Ross St',hours:'Wed–Sun 11am–7pm',desc:'World-class modern and contemporary art. Always free.',tags:['Free','Art']},
+    {id:'axelrad',name:'Axelrad Beer Garden',sub:'Outdoor bar · live music',bg:'#FAECE7',cl:'#712B13',ico:'ti-glass-full',img:'',addr:'1517 Alabama St',hours:'Daily 4pm–2am',desc:'Hammocks, craft beer, live music.',tags:['Beer garden','Outdoor']}
+  ],
+  schools:[
+    {id:'harvard-elem',name:'Harvard Elementary',sub:'HISD · top rated',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-school',img:'',addr:'3311 Beauchamp St',hours:'Mon–Fri 7:45am–3pm',desc:'One of HISD\'s most sought-after elementaries.',tags:['HISD','Top rated']},
+    {id:'helms',name:'Helms Elementary',sub:'HISD · arts focus',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-school',img:'',addr:'8225 Kempwood Dr',hours:'Mon–Fri 7:45am–3pm',desc:'Strong arts programme.',tags:['HISD','Arts']}
+  ],
+  health:[
+    {id:'methodist',name:'Houston Methodist — Kirby',sub:'Primary care · clinic',bg:'#E1F5EE',cl:'#085041',ico:'ti-building-hospital',img:'',addr:'6565 Fannin St',hours:'Mon–Fri 8am–5pm',desc:'Closest major clinic.',tags:['Primary care']},
+    {id:'nextcare',name:'NextCare Urgent Care',sub:'Urgent care · evenings',bg:'#FAEEDA',cl:'#633806',ico:'ti-urgent',img:'',addr:'3711 N Shepherd Dr',hours:'Daily 8am–8pm',desc:'Walk-in urgent care, open evenings and weekends.',tags:['Urgent care','Walk-in']}
+  ],
+  events:[
+    {id:'hometour',name:'Heights Home Tour',sub:'Jun 14 · historic homes',bg:'#EAF3DE',cl:'#3B6D11',ico:'ti-home',img:'',addr:'Various Heights locations',hours:'Jun 14 · 10am–5pm',desc:'Annual self-guided tour of historic homes.',tags:['Annual','Historic']},
+    {id:'whitelinen',name:'White Linen Night',sub:'Jun 21 · gallery walk',bg:'#EAF3DE',cl:'#3B6D11',ico:'ti-palette',img:'',addr:'19th Street',hours:'Jun 21 · 6–10pm',desc:'Gallery walk on 19th St. Wear white.',tags:['Art','Free']},
+    {id:'axelradconcert',name:'Axelrad Summer Concert',sub:'Jun 28 · free entry',bg:'#FAECE7',cl:'#712B13',ico:'ti-music',img:'',addr:'1517 Alabama St',hours:'Jun 28 · 7pm',desc:'Free entry, local bands, cold drinks.',tags:['Free','Music']}
+  ]
+};
+
+var pool={
+  food:[
+    {id:'caracol',name:'Caracol',sub:'Upscale Mexican seafood · Upper Kirby',bg:'#FAEEDA',cl:'#633806',ico:'ti-star',img:'',addr:'2200 Post Oak Blvd',hours:'Mon–Fri 11am–10pm',desc:'Hugo Ortega\'s coastal Mexican. The aguachile is exceptional.',tags:['Mexican','$$$','Seafood'],section:'food'},
+    {id:'underbelly',name:'Underbelly Burger',sub:'Smash burgers · Montrose',bg:'#FAEEDA',cl:'#633806',ico:'ti-tools-kitchen-2',img:'',addr:'2604 Westheimer Rd',hours:'Daily 11am–10pm',desc:'Chris Shepherd\'s casual concept. Best smash burger in the city.',tags:['Burgers','$$'],section:'food'},
+    {id:'xin-chao',name:'Xin Chao',sub:'Vietnamese · Heights',bg:'#FAEEDA',cl:'#633806',ico:'ti-tools-kitchen-2',img:'',addr:'214 Fairview St',hours:'Tue–Sun 5–10pm',desc:'Modern Vietnamese in a buzzy Heights setting.',tags:['Vietnamese','$$'],section:'food'},
+    {id:'riel',name:'Riel',sub:'Canadian-inspired · Montrose',bg:'#FAEEDA',cl:'#633806',ico:'ti-star',img:'',addr:'1927 Fairview St',hours:'Mon–Sat 5–10pm',desc:'Ryan Lachaine\'s Canadian-Ukranian comfort cooking.',tags:['Modern','$$'],section:'food'},
+    {id:'julep',name:'Julep',sub:'Cocktail bar · Washington Ave',bg:'#FAECE7',cl:'#712B13',ico:'ti-glass-full',img:'',addr:'1919 Washington Ave',hours:'Tue–Sat 5pm–2am',desc:'Houston\'s best cocktail bar. Southern-leaning drinks.',tags:['Cocktails','$$'],section:'food'},
+    {id:'blackhole',name:'Black Hole Coffee',sub:'Specialty roastery · Heights',bg:'#F1EFE8',cl:'#444441',ico:'ti-coffee',img:'',addr:'611 W 22nd St',hours:'Mon–Fri 7am–5pm',desc:'Small batch roasting, excellent pour-overs.',tags:['Coffee','$','Roastery'],section:'coffee'},
+    {id:'agora',name:'Agora',sub:'Coffeehouse & wine bar · Montrose',bg:'#F1EFE8',cl:'#444441',ico:'ti-coffee',img:'',addr:'1712 Westheimer Rd',hours:'Daily 8am–2am',desc:'Half coffee house, half wine bar. Very Montrose.',tags:['Coffee','Wine','$'],section:'coffee'},
+    {id:'tout-suite',name:'Tout Suite',sub:'All-day café · Midtown',bg:'#F1EFE8',cl:'#444441',ico:'ti-coffee',img:'',addr:'2001 Commerce St',hours:'Daily 7am–10pm',desc:'Pastries, coffee, natural wine. Converted warehouse.',tags:['Coffee','Pastries','$$'],section:'coffee'}
+  ],
+  explore:[
+    {id:'buffalo-bayou',name:'Buffalo Bayou Park',sub:'Urban park · 160 acres',bg:'#EAF3DE',cl:'#3B6D11',ico:'ti-trees',img:'',addr:'Buffalo Bayou Park',hours:'Daily dawn–dusk',desc:'Best urban green space in Houston. Trails, art, skyline views.',tags:['Park','Free','Trails']},
+    {id:'rothko',name:'Rothko Chapel',sub:'Contemplative space · Montrose',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-building-arch',img:'',addr:'3900 Yupon St',hours:'Mon–Sun 10am–6pm',desc:'Fourteen Rothko murals in a meditative octagonal chapel. Always free.',tags:['Free','Art','Peaceful']},
+    {id:'discovery-green',name:'Discovery Green',sub:'Downtown park · events',bg:'#EAF3DE',cl:'#3B6D11',ico:'ti-trees',img:'',addr:'1500 McKinney St',hours:'Daily 6am–11pm',desc:'Downtown\'s public living room. Free concerts, food trucks.',tags:['Free','Park','Events']}
+  ],
+  schools:[
+    {id:'lanier',name:'Lanier Middle School',sub:'HISD · Montrose',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-school',img:'',addr:'2600 Woodhead St',hours:'Mon–Fri 8am–3:30pm',desc:'Highly sought-after HISD middle school.',tags:['HISD','Middle']},
+    {id:'lamar',name:'Lamar High School',sub:'HISD · Montrose',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-school',img:'',addr:'3325 Westheimer Rd',hours:'Mon–Fri 7:30am–3pm',desc:'One of HISD\'s premier high schools.',tags:['HISD','High school']},
+    {id:'river-oaks-elem',name:'River Oaks Elementary',sub:'HISD · Upper Kirby',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-school',img:'',addr:'2008 Kirby Dr',hours:'Mon–Fri 7:45am–3pm',desc:'Highly rated HISD elementary.',tags:['HISD','Elementary']}
+  ],
+  health:[
+    {id:'utphysicians',name:'UT Physicians — Kirby Glen',sub:'Primary care · comprehensive',bg:'#E1F5EE',cl:'#085041',ico:'ti-stethoscope',img:'',addr:'1213 Hermann Dr',hours:'Mon–Fri 8am–5pm',desc:'Full primary care and specialist referrals.',tags:['Primary care','UT Health']},
+    {id:'memos',name:'Memo\'s Pharmacy',sub:'Independent pharmacy · Heights',bg:'#EAF3DE',cl:'#3B6D11',ico:'ti-pill',img:'',addr:'401 W 20th St',hours:'Mon–Fri 9am–6pm',desc:'Neighbourhood pharmacy. Faster and more personal than chains.',tags:['Pharmacy']},
+    {id:'medfirst',name:'MedFirst Urgent Care',sub:'Urgent care · Heights',bg:'#FAEEDA',cl:'#633806',ico:'ti-urgent',img:'',addr:'1201 W Gray St',hours:'Daily 8am–8pm',desc:'Walk-in urgent care with shorter wait times.',tags:['Urgent care','Walk-in']}
+  ],
+  events:[
+    {id:'artcar',name:'Houston Art Car Parade',sub:'May · annual · free',bg:'#E6F1FB',cl:'#0C447C',ico:'ti-car',img:'',addr:'Allen Pkwy',hours:'May (annual)',desc:'One of Houston\'s most beloved traditions. 250+ decorated cars.',tags:['Annual','Free']},
+    {id:'bayouartfest',name:'Bayou City Art Festival',sub:'March & October',bg:'#EAF3DE',cl:'#3B6D11',ico:'ti-palette',img:'',addr:'Memorial Park',hours:'Biannual · weekend event',desc:'Houston\'s premier outdoor art festival. 300 artists.',tags:['Art','Annual']},
+    {id:'heights-crawl',name:'Heights Pub Crawl',sub:'Monthly · 19th Street',bg:'#FAECE7',cl:'#712B13',ico:'ti-glass-full',img:'',addr:'19th Street, Heights',hours:'Last Saturday monthly',desc:'Bar hop along 19th St with the neighbourhood.',tags:['Nightlife','Monthly']}
+  ]
+};
+
+function getActiveIds(t){return(tabData[t]||[]).map(function(i){return i.id;});}
+
+function openPool(t,s){activePoolTab=t;activePoolSection=s||null;poolSelected={};document.getElementById('pool-search').value='';renderPool();updatePoolBtn();document.getElementById('pool-overlay').classList.add('open');}
+function closePool(){document.getElementById('pool-overlay').classList.remove('open');}
+
+function renderPool(){
+  var q=document.getElementById('pool-search').value.toLowerCase();
+  var body=document.getElementById('pool-body');
+  var items=(pool[activePoolTab]||[]).filter(function(item){
+    if(activePoolSection&&item.section&&item.section!==activePoolSection)return false;
+    if(!q)return true;
+    return item.name.toLowerCase().includes(q)||item.sub.toLowerCase().includes(q)||(item.tags||[]).join(' ').toLowerCase().includes(q);
+  });
+  var activeIds=getActiveIds(activePoolTab);
+  body.innerHTML='';
+  if(!items.length){body.innerHTML='<div class="pool-empty">No listings found</div>';return;}
+  var bySection={};
+  items.forEach(function(item){var s=item.section||activePoolTab;if(!bySection[s])bySection[s]=[];bySection[s].push(item);});
+  var sectionLabels={food:'Restaurants',coffee:'Coffee',explore:'Places',schools:'Schools',health:'Providers',events:'Upcoming events'};
+  Object.keys(bySection).forEach(function(sec){
+    if(Object.keys(bySection).length>1){var lbl=document.createElement('div');lbl.className='pool-sec-lbl';lbl.textContent=sectionLabels[sec]||sec;body.appendChild(lbl);}
+    bySection[sec].forEach(function(item){
+      var isAdded=activeIds.indexOf(item.id)>=0,isSelected=!!poolSelected[item.id];
+      var div=document.createElement('div');
+      div.className='pool-item'+(isSelected?' selected':'')+(isAdded?' already-added':'');
+      div.innerHTML='<div class="pool-item-ico" style="background:'+item.bg+';color:'+item.cl+'"><i class="ti '+item.ico+'"></i></div>'
+        +'<div class="pool-item-info"><div class="pool-item-name">'+item.name+(isAdded?' <span style="font-size:10px;color:#AAA;font-weight:400">· already added</span>':'')+'</div>'
+        +'<div class="pool-item-sub">'+item.sub+'</div></div>'
+        +'<div class="pool-check">'+(isSelected?'<i class="ti ti-check" style="font-size:13px"></i>':'')+'</div>';
+      if(!isAdded){div.onclick=function(){if(poolSelected[item.id]){delete poolSelected[item.id];}else{poolSelected[item.id]=item;}renderPool();updatePoolBtn();};}
+      body.appendChild(div);
+    });
+  });
+}
+
+function updatePoolBtn(){var n=Object.keys(poolSelected).length;var btn=document.getElementById('pool-add-btn');btn.disabled=n===0;btn.textContent=n>0?'Add '+n+' listing'+(n>1?'s':''):'Add selected';}
+
+function confirmPoolAdd(){Object.values(poolSelected).forEach(function(item){tabData[activePoolTab].push(item);});closePool();renderTab(activePoolTab);}
+
+function renderTab(tabKey){
+  var items=tabData[tabKey]||[],isEdit=editModes[tabKey];
+  if(tabKey==='food'){
+    renderList('food-list',items.filter(function(i){return i.section==='food';}),tabKey,isEdit,'food');
+    renderList('coffee-list',items.filter(function(i){return i.section==='coffee';}),tabKey,isEdit,'coffee');
+  } else {renderList(tabKey+'-list',items,tabKey,isEdit,null);}
+  var btn=document.getElementById(tabKey+'-edit-btn');
+  if(btn){btn.className='edit-mode-btn'+(isEdit?' active':'');btn.innerHTML=isEdit?'<i class="ti ti-check"></i>Done':'<i class="ti ti-edit"></i>Edit listings';}
+}
+
+function renderList(containerId,items,tabKey,isEdit,section){
+  var c=document.getElementById(containerId);if(!c)return;c.innerHTML='';
+  items.forEach(function(item){
+    if(isEdit){
+      var div=document.createElement('div');div.className='edit-item';div.draggable=true;div.dataset.id=item.id;div.dataset.tab=tabKey;
+      div.innerHTML='<i class="ti ti-grip-vertical drag-handle" aria-hidden="true"></i>'
+        +'<div class="edit-item-ico" style="background:'+item.bg+';color:'+item.cl+'"><i class="ti '+item.ico+'"></i></div>'
+        +'<div class="edit-item-info"><div class="edit-item-name">'+item.name+'</div><div class="edit-item-sub">'+item.sub+'</div></div>'
+        +'<button class="edit-remove-btn" onclick="removeItem(\''+tabKey+'\',\''+item.id+'\')" aria-label="Remove"><i class="ti ti-x"></i></button>';
+      div.addEventListener('dragstart',onDragStart);div.addEventListener('dragover',onDragOver);div.addEventListener('drop',onDrop);div.addEventListener('dragend',onDragEnd);
+      c.appendChild(div);
+    } else {
+      var rcard=document.createElement('div');rcard.className='rcard';rcard.id='rc-'+item.id;
+      var imgHtml=item.img?'<img class="rcard-img" src="'+item.img+'" alt="'+item.name+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div class="rcard-img-placeholder" style="display:none;"><i class="ti ti-photo" style="font-size:28px;color:#CCC;"></i></div>':'<div class="rcard-img-placeholder"><i class="ti ti-photo" style="font-size:28px;color:#CCC;"></i></div>';
+      var tagsHtml=(item.tags||[]).map(function(t){return '<span class="rcard-tag">'+t+'</span>';}).join('');
+      rcard.innerHTML='<div class="rcard-header" onclick="toggleRcard(\''+item.id+'\')">'
+        +'<div class="rc-ico" style="background:'+item.bg+';color:'+item.cl+'"><i class="ti '+item.ico+'"></i></div>'
+        +'<div class="rc-info"><div class="rc-title">'+item.name+'</div><div class="rc-sub">'+item.sub+'</div></div>'
+        +'<i class="ti ti-chevron-down rc-chevron"></i></div>'
+        +'<div class="rcard-body">'+imgHtml+'<div class="rcard-details">'
+        +(item.addr?'<div class="rcard-detail-row"><i class="ti ti-map-pin"></i><span>'+item.addr+'</span></div>':'')
+        +(item.hours?'<div class="rcard-detail-row"><i class="ti ti-clock"></i><span>'+item.hours+'</span></div>':'')
+        +(item.desc?'<div class="rcard-detail-row"><i class="ti ti-info-circle"></i><span>'+item.desc+'</span></div>':'')
+        +(tagsHtml?'<div>'+tagsHtml+'</div>':'')
+        +'</div></div>';
+      c.appendChild(rcard);
+    }
+  });
+  if(isEdit){
+    var addBtn=document.createElement('button');addBtn.className='add-listing-btn';
+    addBtn.innerHTML='<i class="ti ti-plus"></i>Add from pool';
+    addBtn.onclick=function(){openPool(tabKey,section);};
+    c.appendChild(addBtn);
+  }
+}
+
+function toggleEditMode(t){editModes[t]=!editModes[t];renderTab(t);}
+function removeItem(t,id){tabData[t]=tabData[t].filter(function(i){return i.id!==id;});renderTab(t);}
+function toggleRcard(id){var card=document.getElementById('rc-'+id);if(!card)return;var was=card.classList.contains('open');document.querySelectorAll('.rcard.open').forEach(function(c){c.classList.remove('open');});if(was)return;card.classList.add('open');}
+function onDragStart(e){dragSrc=this;this.classList.add('dragging');e.dataTransfer.effectAllowed='move';}
+function onDragOver(e){e.preventDefault();document.querySelectorAll('.edit-item').forEach(function(el){el.classList.remove('drag-over');});this.classList.add('drag-over');}
+function onDrop(e){
+  e.stopPropagation();if(dragSrc===this)return;
+  var t=this.dataset.tab,si=tabData[t].findIndex(function(i){return i.id===dragSrc.dataset.id;}),ti=tabData[t].findIndex(function(i){return i.id===this.dataset.id;}.bind(this));
+  if(si<0||ti<0)return;var moved=tabData[t].splice(si,1)[0];tabData[t].splice(ti,0,moved);renderTab(t);
+}
+function onDragEnd(){document.querySelectorAll('.edit-item').forEach(function(el){el.classList.remove('dragging','drag-over');});dragSrc=null;}
+
+var hoods={
+  heights:{name:'The Heights',short:'Heights',vibe:'Artsy & walkable',sub:'Inner Loop · walkable · artsy',desc:'Tree-lined streets, Victorian bungalows, and one of Houston\'s best independent restaurant scenes.',stats:[{i:'ti-walk',l:'Very walkable'},{i:'ti-tools-kitchen-2',l:'Top food scene'},{i:'ti-home',l:'Historic homes'},{i:'ti-leaf',l:'Bayou trails'}],sections:[{t:'Food & drink',items:[{i:'ti-star',bg:'#FAEEDA',cl:'#633806',t:'Coltivare',s:'Wood-fired Italian on Yale.'},{i:'ti-coffee',bg:'#F1EFE8',cl:'#444441',t:'Southside Espresso',s:'The local daily ritual.'}]}]},
+  montrose:{name:'Montrose',short:'Montrose',vibe:'Eclectic & vibrant',sub:'Inner Loop · eclectic · dining destination',desc:'Houston\'s most culturally expressive neighbourhood.',stats:[{i:'ti-palette',l:'Gallery Row'},{i:'ti-glass-full',l:'Best nightlife'},{i:'ti-star',l:'Top dining'}],sections:[{t:'Food & drink',items:[{i:'ti-star',bg:'#FAEEDA',cl:'#633806',t:'One Fifth',s:'Best special-occasion restaurant.'}]}]},
+  midtown:{name:'Midtown',short:'Midtown',vibe:'Urban & connected',sub:'Urban · dense · young professionals',desc:'Houston\'s most walkable district.',stats:[{i:'ti-building-skyscraper',l:'High-rise living'},{i:'ti-bus',l:'Light rail'},{i:'ti-glass-full',l:'Rooftop bars'}],sections:[{t:'Nightlife',items:[{i:'ti-glass-full',bg:'#FAECE7',cl:'#712B13',t:'Rooftop bar scene',s:'Several venues with skyline views.'}]}]}
+};
+var illos={
+  heights:'<rect width="345" height="170" fill="#F0EBE0"/><rect x="0" y="98" width="345" height="72" fill="#E8DFD0"/><rect x="10" y="64" width="28" height="106" fill="#C4A882"/><rect x="90" y="46" width="40" height="124" fill="#BFA07A"/><rect x="180" y="50" width="44" height="120" fill="#BFA07A"/><ellipse cx="60" cy="62" rx="15" ry="19" fill="#6B9E6B" opacity="0.85"/>',
+  montrose:'<rect width="345" height="170" fill="#EDE8F5"/><rect x="0" y="90" width="345" height="80" fill="#E4DDF0"/><rect x="5" y="36" width="50" height="134" fill="#9E86C4"/><rect x="110" y="28" width="60" height="142" fill="#9E86C4"/><circle cx="88" cy="49" r="13" fill="#C084D4" opacity="0.7"/>',
+  midtown:'<rect width="345" height="170" fill="#E8F0F8"/><rect x="0" y="72" width="345" height="98" fill="#D8E8F4"/><rect x="0" y="8" width="30" height="162" fill="#5B8DB8"/><rect x="86" y="4" width="50" height="166" fill="#4A7BA8"/><rect x="286" y="10" width="59" height="160" fill="#5B8DB8"/>'
+};
+function openDrawer(key){
+  curDrawer=key;var d=hoods[key];if(!d)return;
+  document.getElementById('drawer-name').textContent=d.name;document.getElementById('drawer-vibe').textContent=d.vibe;document.getElementById('drawer-desc').textContent=d.desc;
+  document.getElementById('drawer-stats').innerHTML=d.stats.map(function(s){return '<span class="drawer-stat"><i class="ti '+s.i+'"></i>'+s.l+'</span>';}).join('');
+  document.getElementById('drawer-sections').innerHTML=d.sections.map(function(sec){return '<div class="drawer-sec">'+sec.t+'</div>'+sec.items.map(function(item){return '<div class="detail-row"><div class="detail-ico" style="background:'+item.bg+';color:'+item.cl+'"><i class="ti '+item.i+'"></i></div><div><div class="detail-title">'+item.t+'</div><div class="detail-sub">'+item.s+'</div></div></div>';}).join('');}).join('');
+  document.getElementById('drawer-illo').innerHTML=illos[key]||'';
+  var isSel=sel===key,cta=document.getElementById('drawer-cta'),ctaLbl=document.getElementById('drawer-cta-label');
+  if(isSel){cta.className='drawer-cta go';ctaLbl.textContent='Go to my guide';cta.onclick=function(){closeDrawer();openGuide();};}
+  else{cta.className='drawer-cta';ctaLbl.textContent='Set as my area';cta.onclick=function(){selectFromDrawer();};}
+  document.getElementById('drawer-overlay').classList.add('open');
+}
+function closeDrawer(){document.getElementById('drawer-overlay').classList.remove('open');}
+function selectFromDrawer(){doSelect(curDrawer);closeDrawer();setTimeout(openGuide,260);}
+function handleCardCta(key,e){e.stopPropagation();if(sel===key){openGuide();return;}doSelect(key);setTimeout(openGuide,260);}
+function doSelect(key){
+  if(sel){var p=document.getElementById('card-'+sel);if(p)p.classList.remove('selected');var pl=document.getElementById('cta-lbl-'+sel);if(pl)pl.textContent='Set as my area';}
+  sel=key;var c=document.getElementById('card-'+key);if(c)c.classList.add('selected');
+  var l=document.getElementById('cta-lbl-'+key);if(l)l.textContent='My area \u2014 go to guide';
+  var h=hoods[key];document.getElementById('hood-short').textContent=h.short;document.getElementById('guide-hood-name').textContent=h.name;document.getElementById('guide-hood-sub').textContent=h.sub;
+}
+function openGuide(){document.getElementById('s-pick').classList.remove('active');document.getElementById('s-guide').classList.add('active');switchTab('food',document.querySelector('.tab'));document.getElementById('phone-body').scrollTop=0;}
+function goBack(){document.getElementById('s-guide').classList.remove('active');document.getElementById('s-pick').classList.add('active');document.getElementById('phone-body').scrollTop=0;}
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('t-'+id).classList.add('active');btn.classList.add('active');
+  document.getElementById('phone-body').scrollTop=0;renderTab(id);
+}
+['food','explore','schools','health','events'].forEach(renderTab);
+</script>
